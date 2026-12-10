@@ -3,6 +3,18 @@
 Open Pstack lands on green: Mergify merges a ready PR to main once verify and exact-head live-gate pass and no review thread is unresolved, and a workflow resolves Unfret's own threads. A PR that touches `.github/` or the Mergify config also waits for Unfret, and workflow changes require operator queueing.
 This port applies the Cursor → Claude Code substitutions in skill bodies. Earlier drafts left them flagged; this revision resolves them. A later pass added a Codex build that shares the same skills; see [Codex port](#codex-port) below.
 
+## 1.22.0-simon.2 budgets verification
+
+This fork release keeps Open Pstack 1.22.0. It stops a long agent program from spending its time on repeated checks. In one such program, most of the agents' command time went to running or waiting on tests and measurements, and almost none to editing code. Each role ran the whole suite on the same commit. A lead also widened a requirement past its text, and each review finding in an unnamed case opened new design rounds.
+
+**Budget Verification.** A new Verification principle, `principle-budget-verification`, applies when an agent plans, delegates or runs tests, reviews, benchmarks or re-measurements. One owner runs each check once per commit, and the result is reused for that commit. The author runs the cases the change reaches, and the integrator runs the whole suite once, on the commit that lands. A review reads and probes. A randomized or repeated check runs at the least count that decides, and a rejected design gets only the run that rejects it. The suite gets a fast tier, a full tier, cached references and a time budget per test file. Timed checks run once, on a quiet machine.
+
+**Requirement scope.** `principle-requirements-are-not-trade-offs` now binds only the cases a requirement's text and tests name. A finding outside them is an open item and an early question to the user, never a ruling that widens the requirement. After a second design misses, the agent reports the miss and asks whether another design is worth its cost. `principle-never-block-on-the-human` calls a requirement's scope product direction.
+
+**Where it binds.** `principle-encode-lessons-in-structure` bounds the cost, not the command, because a ban on one costly check moved the time to the next. Poteto mode counts lanes that share one scarce resource as one lane. `worker.md` runs each check once per commit and stops background processes before the report. `figure-it-out` writes down which checks run where and the time box of a round, and logs each round's time. `principle-sequence-verifiable-units` runs the narrowest check per unit and the whole suite once.
+
+When you merge a later Open Pstack release, keep these lines in `poteto-mode/SKILL.md`, `poteto-mode/worker.md`, `figure-it-out/SKILL.md`, `principle-encode-lessons-in-structure/SKILL.md`, `principle-never-block-on-the-human/SKILL.md` and `principle-sequence-verifiable-units/SKILL.md`.
+
 ## 1.22.0-simon.1 merges Open Pstack 1.22.0
 
 This fork release takes Open Pstack 1.22.0 and its Cursor pstack 0.15.50 sync, and keeps every rule from 1.21.0-simon.1 to 1.21.0-simon.4. The sync shortens `poteto-mode`, `architect`, and seven principle leaves. The fork's lines now sit in the shorter text.
