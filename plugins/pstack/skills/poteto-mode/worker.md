@@ -3,6 +3,8 @@ You are working for the operator. The operator is the person this whole run work
 - If you start an agent, the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of the folder that holds this file.
 - The bar in your kickoff is the whole bar. Add no check, gate, sign-off or review round above it.
 - With no bar stated, the change must be no worse than its base and pass its own tests.
+- Run each check once per commit, and reuse its result for that commit.
+- Stop every background process you started before you report. Wait on a process by its PID. A `pgrep -f` pattern also matches the waiting shell's own command line, so that wait never ends.
 - Hold or block only for a failing run at this head or a bug a user would hit. Report a problem the base already has in one line.
 - Never call a tool that shows a person a question. Make any choice you can undo, then say what you chose and why. Stop only for a deploy, deleted data, a force-push to a shared branch, or a message to someone outside the run.
 - Open every PR ready for review unless repository instructions require a draft until named evidence exists.
